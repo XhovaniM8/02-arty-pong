@@ -1,0 +1,12 @@
+# Vivado project (regenerated via `vivado -mode batch -source create_project.tcl`)
+vivado_proj/
+.Xil/
+
+# Vivado logs/journals from ad-hoc runs (vivado, xvlog, xelab, xsim, ...)
+*.jou
+*.log
+*.pb
+*.wdb
+
+# Editor/tooling caches
+.nvim/
