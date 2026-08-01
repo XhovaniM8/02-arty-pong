@@ -20,23 +20,6 @@ whole game runs as fixed-function RTL clocked off the pixel clock.
 
 Full pin mapping and monitor pinout notes are in [`constraints/vga_pmod.xdc`](constraints/vga_pmod.xdc).
 
-## Architecture
-
-```
-clk (125 MHz) -> clk_wiz_0 (MMCM) -> clk_65mhz ── everything below runs here
-                                         │
-        btn[0] ──> btn_debounce ──> rst (held until MMCM locked)
-        btn[1..2] ──> btn_debounce ──> p1_up / p1_down
-        sw[0..1]  ──> 2-flop sync ──> p2_up / p2_down
-                                         │
-                                   vga_timing ──> hcount, vcount, video_active,
-                                         │          frame_tick, hsync, vsync
-                                         ▼
-                                       pong ──> paddle1_y, paddle2_y, ball_x, ball_y
-                                         │
-                                   vga_render ──> r, g, b
-```
-
 | Module | File | Responsibility |
 |---|---|---|
 | `top` | `src/top.sv` | Top-level: clocking, reset, I/O sync, wires everything together |
